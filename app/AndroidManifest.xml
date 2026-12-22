@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.y700.nr" android:versionCode="2" android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36"/>
+    <uses-feature android:name="android.hardware.telephony" android:required="true"/>
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
+    <queries><package android:name="moe.shizuku.privileged.api"/></queries>
+    <application android:label="5G开关" android:icon="@mipmap/ic_app" android:roundIcon="@mipmap/ic_app" android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+        <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
+        <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="local.y700.nr.shizuku" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" android:exported="true" android:multiprocess="false"/>
+        <provider android:name=".LinkProvider" android:authorities="local.y700.nr.link" android:permission="android.permission.DUMP" android:exported="true" android:initOrder="100" android:grantUriPermissions="false"/>
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".InternalTile" android:label="内置卡5G" android:icon="@drawable/ic_chip" android:exported="true" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
+            <meta-data android:name="android.service.quicksettings.TILE_CATEGORY" android:value="android.service.quicksettings.CATEGORY_CONNECTIVITY"/>
+        </service>
+        <service android:name=".SimTile" android:label="实体卡5G" android:icon="@drawable/ic_sim" android:exported="true" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
+            <meta-data android:name="android.service.quicksettings.TILE_CATEGORY" android:value="android.service.quicksettings.CATEGORY_CONNECTIVITY"/>
+        </service>
+    </application>
+</manifest>
