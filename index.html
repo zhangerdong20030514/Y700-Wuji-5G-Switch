@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y700无极双卡5G开关｜联想拯救者TB324ZC独立切换4G与5G</title>
+<meta name="description" content="联想拯救者Y700无极（TB324ZC）专用的开源Android工具。通过控制中心分别开启或关闭内置流量卡和实体SIM卡的5G，保留默认上网卡。支持USB与Shizuku激活，无需Root。">
+<meta name="theme-color" content="#006c65">
+<link rel="canonical" href="https://zhangerdong20030514.github.io/Y700-Wuji-5G-Switch/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:title" content="Y700无极双卡5G开关">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zhangerdong20030514.github.io/Y700-Wuji-5G-Switch/">
+<meta property="og:description" content="为内置卡和实体卡各加一枚5G磁贴。无需Root，支持USB与Shizuku。">
+<meta property="og:image" content="https://zhangerdong20030514.github.io/Y700-Wuji-5G-Switch/tiles.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Y700无极双卡5G开关","alternateName":"Y700 Wuji 5G Switch","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","softwareVersion":"1.2.1","url":"https://zhangerdong20030514.github.io/Y700-Wuji-5G-Switch/","downloadUrl":"https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/download/v1.2.1/Y700-5G.apk","license":"https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap"><a class="brand" href="./"><img src="icon.svg" alt="" width="38" height="38">Y700无极</a>
+<nav aria-label="主导航"><a href="#install">安装说明</a><a href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch">GitHub ↗</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<div class="eyebrow"><i></i> TB324ZC <span>／</span> Android 16</div>
+<h1>Y700无极<br><em>双卡5G开关</em></h1>
+<p class="lead">在控制中心分别切换内置流量卡和实体SIM卡的4G与5G，保持默认上网卡不变。</p>
+<div class="actions"><a class="btn primary" href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/download/v1.2.1/Y700-5G.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载APK</a>
+<a class="btn" href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/download/v1.2.1/Y700-5G-v1.2.1-Windows.zip">Windows安装包</a></div>
+<div class="meta">v1.2.1　·　无需Root　·　<a href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/download/v1.2.1/SHA256SUMS.txt">SHA-256校验值</a></div>
+</div>
+<figure>
+<div class="panel">
+<div class="paneltop"><strong>控制中心</strong><span>磁贴预览</span></div>
+<div class="tiles">
+<button type="button" aria-pressed="true" aria-label="预览实体卡5G开关"><span class="disc"><img src="sim1.svg" alt=""></span><b>实体卡5G</b><small>5G自动</small></button>
+<button type="button" aria-pressed="false" aria-label="预览内置卡5G开关"><span class="disc"><img src="sim2.svg" alt=""></span><b>内置卡5G</b><small>4G优先</small></button>
+</div>
+<figcaption>轻点图标试试，只改变此处的预览。</figcaption>
+</div>
+</figure>
+</section>
+<section id="install">
+<div class="intro"><h2>选择激活方式</h2><a href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/tag/v1.2.1">查看发布说明 ↗</a></div>
+<div class="methods">
+<article><h3><span>01</span>电脑通过USB激活</h3>
+<p>完整解压Windows安装包，准备好<a href="https://developer.android.com/tools/releases/platform-tools">Android平台工具</a>。在平板开启USB调试，连接并授权可信的电脑。双击「启动5G开关.cmd」，显示已连接后即可拔线。</p>
+<p>平板重启后需要重新激活。升级前请先用旧版工具停止辅助服务，再覆盖安装并运行新版脚本。</p></article>
+<article><h3><span>02</span>平板通过Shizuku激活</h3>
+<p>在平板上安装APK和<a href="https://github.com/RikkaApps/Shizuku/releases">Shizuku</a>。按<a href="https://shizuku.rikka.app/zh-hans/guide/setup/">无线调试配对说明</a>启动Shizuku，回到「5G开关」授权。在控制中心编辑页添加需要的磁贴。</p>
+<p>支持Shizuku 13及以上的ADB模式。重启后若未自动连接，请先检查Shizuku服务状态。</p></article>
+</div>
+</section>
+<section class="notes">
+<h2>使用前须知</h2>
+<p>本工具面向国行联想拯救者Y700无极（TB324ZC）主用户。实测固件为ZUXOS 2.0.10.262。已在1.0版通过USB激活实测两张卡独立切换。其他版本及激活方式的验证范围见测试记录。<a href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/blob/main/docs/TESTING.md">查看测试记录 ↗</a></p>
+<p>磁贴亮起表示允许5G，实际驻网还取决于信号和运营商。关闭5G后，仍可回落到原来允许的低代制式。切换可能短暂断网，请避开通话、热点共享和重要下载。</p>
+</section>
+</main>
+<footer class="wrap"><span>独立开发的第三方工具，与联想无隶属关系。</span>
+<nav><a href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/blob/main/LICENSE">MIT许可</a><a href="https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/issues">反馈问题 ↗</a></nav></footer>
+<script>
+for(const tile of document.querySelectorAll('.tiles button')){
+  tile.addEventListener('click',()=>{
+    const next=tile.getAttribute('aria-pressed')!=='true';
+    tile.setAttribute('aria-pressed',String(next));
+    tile.querySelector('small').textContent=next?'5G自动':'4G优先';
+  });
+}
+</script>
+</body>
+</html>
