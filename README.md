@@ -6,7 +6,7 @@
 
 从控制中心分别开关**内置流量卡**和**实体SIM卡**的5G。比如让内置卡优先使用4G，同时让实体卡继续使用5G，默认上网卡保持不变。
 
-[下载v1.2](https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/tag/v1.2) · [使用与排查](windows/使用说明.txt) · [构建指南](docs/BUILD.md) · [实测记录](docs/TESTING.md)
+[下载v1.2.1](https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/tag/v1.2.1) · [使用与排查](windows/使用说明.txt) · [构建指南](docs/BUILD.md) · [实测记录](docs/TESTING.md)
 
 适配国行联想拯救者Y700无极（**TB324ZC**）主用户。无需Root、解锁BL或刷机。仅在Android 16、ZUXOS 2.0.10.262上验证过。此项目由用户独立开发，与联想无隶属关系。
 
@@ -16,7 +16,7 @@
   <img src="docs/tiles.png" width="428" alt="实体卡5G图标的右下角是1，内置卡5G图标的右下角是2">
 </p>
 
-右下角的数字对应系统卡槽。**5G₁**代表实体卡，**5G₂**代表内置卡。图中颜色仅作示意，实际颜色由系统主题和开关状态决定。
+只有控制中心的快捷磁贴使用右下角编号。应用内保留原有芯片和SIM卡图标。**5G₁**代表实体卡，**5G₂**代表内置卡。图中颜色仅作示意，实际颜色由系统主题和开关状态决定。
 
 | 操作 | 效果 |
 | --- | --- |
@@ -28,14 +28,14 @@
 
 ## 首次安装
 
-从[发布页](https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/tag/v1.2)选择一种方式。只安装APK还需要授权才能切换网络。
+从[发布页](https://github.com/zhangerdong20030514/Y700-Wuji-5G-Switch/releases/tag/v1.2.1)选择一种方式。只安装APK还需要授权才能切换网络。
 
 | 使用方式 | 下载文件 | 适用情况 |
 | --- | --- | --- |
-| Windows电脑和USB数据线 | `Y700-5G-v1.2-Windows.zip` | 包含APK与启动脚本，适合首次安装和恢复服务 |
+| Windows电脑和USB数据线 | `Y700-5G-v1.2.1-Windows.zip` | 包含APK与启动脚本，适合首次安装和恢复服务 |
 | 平板本机和Shizuku | `Y700-5G.apk` | 适合已经在使用Shizuku的用户，实际切网仍待验证 |
 
-**从1.1升级**时，先在平板上用新版APK覆盖安装。若使用USB辅助服务，请在更新前用旧版工具停止服务，更新后用1.2配套的启动器重新激活。无需卸载应用。
+**从1.1或1.2升级**时，先在平板上用新版APK覆盖安装。若使用USB辅助服务，请在更新前用旧版工具停止服务，更新后用1.2.1配套的启动器重新激活。无需卸载应用。
 
 ### USB激活
 

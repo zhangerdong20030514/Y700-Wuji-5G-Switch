@@ -75,6 +75,7 @@ public final class MainActivity extends Activity {
     private TextView pill(String value){
         TextView v=text(value,12,accent,true);pad(v,10,5);v.setBackground(box(pale,22));return v;
     }
+    private int icon(int slot){return slot==1?R.drawable.ic_chip:R.drawable.ic_sim;}
     private final class Panel {
         final LinearLayout root=surface(20);
         final int slot;
@@ -83,7 +84,7 @@ public final class MainActivity extends Activity {
             slot=s;
             LinearLayout head=row(false);stack(root,head,0);
             ImageView im=new ImageView(MainActivity.this);
-            im.setImageResource(NrTile.icon(s));im.setColorFilter(accent);im.setBackground(box(pale,13));pad(im,7,7);
+            im.setImageResource(icon(s));im.setColorFilter(accent);im.setBackground(box(pale,13));pad(im,9,9);
             add(head,im,dp(40),dp(40),0,0,0);
             add(head,text(title(s),19,ink,true),0,WRAP_CONTENT,10,0,1);
             tag=pill("上网卡");tag.setVisibility(View.INVISIBLE);

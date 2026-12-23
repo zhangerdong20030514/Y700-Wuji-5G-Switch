@@ -51,9 +51,9 @@ Get-FileHash -Algorithm SHA256 .\build\Y700-5G.apk
 | provider-13.1.5.jar | `35aee86b938cb8d06b315c9d73c30f41ec7cfdc10009a5de83733bc5c4db5051` |
 | shared-13.1.5.jar | `8557b8c715d374f8da18e148ca5b971d1c7435e91447e6d4f7664403c7328760` |
 
-## v1.2发布版校验
+## v1.2.1发布版校验
 
-发布版APK的SHA-256为`da319eb4240913ea3bca93ffc496917710aad3d0eaebf95096ce543148184728`。签名证书的SHA-256指纹为`2be08d28e6ac0d842062b4cdce0e7a4ee7241e8cfbb3dbe8f0b80b6628fd9364`。
+发布版APK的SHA-256为`076ce37f046c9d0719920088a1eb8d2db31b9f6943e8d0a113adf356f71c4334`。签名证书的SHA-256指纹为`2be08d28e6ac0d842062b4cdce0e7a4ee7241e8cfbb3dbe8f0b80b6628fd9364`。
 
 在安装了Android SDK的电脑上可使用以下命令查看签名。
 
