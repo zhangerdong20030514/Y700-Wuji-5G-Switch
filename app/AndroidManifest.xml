@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.y700.nr" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.y700.nr" android:versionCode="3" android:versionName="1.2">
     <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36"/>
     <uses-feature android:name="android.hardware.telephony" android:required="true"/>
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
@@ -17,12 +17,12 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
-        <service android:name=".InternalTile" android:label="内置卡5G" android:icon="@drawable/ic_chip" android:exported="true" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+        <service android:name=".InternalTile" android:label="内置卡5G" android:icon="@drawable/ic_5g_2" android:exported="true" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
             <meta-data android:name="android.service.quicksettings.TILE_CATEGORY" android:value="android.service.quicksettings.CATEGORY_CONNECTIVITY"/>
         </service>
-        <service android:name=".SimTile" android:label="实体卡5G" android:icon="@drawable/ic_sim" android:exported="true" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+        <service android:name=".SimTile" android:label="实体卡5G" android:icon="@drawable/ic_5g_1" android:exported="true" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true"/>
             <meta-data android:name="android.service.quicksettings.TILE_CATEGORY" android:value="android.service.quicksettings.CATEGORY_CONNECTIVITY"/>

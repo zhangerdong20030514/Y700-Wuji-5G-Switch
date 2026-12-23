@@ -2,11 +2,15 @@ package local.y700.nr;
 
 import android.app.PendingIntent;
 import android.content.Intent;
+import android.graphics.drawable.Icon;
 import android.service.quicksettings.*;
 import android.widget.Toast;
 
 abstract class NrTile extends TileService {
     abstract int slot();
+    static int icon(int slot) {
+        return slot == 0 ? R.drawable.ic_5g_1 : R.drawable.ic_5g_2;
+    }
     private boolean listening, changing;
     private Modes.Card last;
     private long previous;
@@ -18,6 +22,7 @@ abstract class NrTile extends TileService {
         boolean active=ready && last.five();
         String title=Modes.label(slot())+"5G";
         String sub=!m.connected?"点按激活":!ready?"卡片未就绪":active?"5G自动":"4G优先";
+        t.setIcon(Icon.createWithResource(this,icon(slot())));
         t.setLabel(title);
         t.setState(active ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         t.setSubtitle(sub);

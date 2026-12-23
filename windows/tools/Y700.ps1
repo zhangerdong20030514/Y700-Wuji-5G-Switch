@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
 $OutputEncoding=[Console]::OutputEncoding
 $pkg='local.y700.nr'
-$expected='01BE06C36C77B50455BBC979E79BDA36B1208ABE9E862A67A54E8962EB608400'
+$expected='DA319EB4240913EA3BCA93FFC496917710AAD3D0EAEBF95096CE543148184728'
 $archive=Join-Path (Split-Path -Parent $PSScriptRoot) 'Y700-5G.apk'
 $adbPath='C:\Program Files (x86)\platform-tools\adb.exe'
 $inside="custom($pkg/.InternalTile)"
@@ -94,7 +94,7 @@ try {
     if($path -notmatch '^package:(/data/app/[a-zA-Z0-9~_=./-]+/base\.apk)$'){throw '应用的安装位置不符合预期。'}
     $apk=$Matches[1]
     $digest=(Invoke-Y700Shell "sha256sum $apk") -split '\s+'
-    if($digest[0] -ne $expected){throw '平板上的安装包版本不同。为保护调试权限，请使用与安装包配套的启动脚本。'}
+    if($digest[0] -ne $expected){throw '平板上的安装包版本不同。请先在平板上用配套APK覆盖安装，再运行同版启动脚本。'}
     $bridge="CLASSPATH=$apk app_process /system/bin $pkg.Bridge"
     $status=Get-Y700Bridge
     if($StopOnly){

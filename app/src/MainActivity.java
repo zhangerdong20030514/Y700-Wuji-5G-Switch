@@ -75,7 +75,6 @@ public final class MainActivity extends Activity {
     private TextView pill(String value){
         TextView v=text(value,12,accent,true);pad(v,10,5);v.setBackground(box(pale,22));return v;
     }
-    private int icon(int slot){return slot==1?R.drawable.ic_chip:R.drawable.ic_sim;}
     private final class Panel {
         final LinearLayout root=surface(20);
         final int slot;
@@ -84,7 +83,7 @@ public final class MainActivity extends Activity {
             slot=s;
             LinearLayout head=row(false);stack(root,head,0);
             ImageView im=new ImageView(MainActivity.this);
-            im.setImageResource(icon(s));im.setColorFilter(accent);im.setBackground(box(pale,13));pad(im,9,9);
+            im.setImageResource(NrTile.icon(s));im.setColorFilter(accent);im.setBackground(box(pale,13));pad(im,7,7);
             add(head,im,dp(40),dp(40),0,0,0);
             add(head,text(title(s),19,ink,true),0,WRAP_CONTENT,10,0,1);
             tag=pill("上网卡");tag.setVisibility(View.INVISIBLE);
@@ -224,7 +223,7 @@ public final class MainActivity extends Activity {
         try {
             ComponentName name=new ComponentName(this,slot==1?InternalTile.class:SimTile.class);
             getSystemService(StatusBarManager.class).requestAddTileService(name,label(slot)+"5G",
-                Icon.createWithResource(this,icon(slot)),getMainExecutor(),code->{
+                Icon.createWithResource(this,NrTile.icon(slot)),getMainExecutor(),code->{
                 String t=code==StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED?"已在控制中心，可在编辑页调整位置":
                     code==StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED?"已添加":"可从控制中心编辑页手动添加";
                 toast(t);
